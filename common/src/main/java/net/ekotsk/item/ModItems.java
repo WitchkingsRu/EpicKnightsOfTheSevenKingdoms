@@ -310,6 +310,8 @@ public class ModItems extends ModItemsProvider {
 
     public static final RegistrySupplier<Item> QOHORY_SMELTERY = ITEMS.register("qohory_smeltery", () ->
             new BlockItem(ModBlocks.QOHORY_SMELTERY.get(), new Item.Properties()));
+    public static final RegistrySupplier<Item> QOHORY_ANVIL = ITEMS.register("qohory_anvil", () ->
+            new BlockItem(ModBlocks.QOHORY_ANVIL.get(), new Item.Properties()));
 
     public static final RegistrySupplier<Item> WEIRWOOD_LONGBOW = INSTANCE.addWeirwoodBowItem("weirwood_longbow", ModWeaponTypes.WEIRWOOD_LONGBOW);
     public static final RegistrySupplier<Item> WEIRWOOD_ARROW = ITEMS.register("weirwood_arrow", () ->

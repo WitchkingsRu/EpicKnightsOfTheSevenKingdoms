@@ -253,6 +253,7 @@ public class ModCreativeTabs {
         append(FUNC_RESOURCE_KEY, ModItems.WEIRWOOD_SIGN_BLOCK);
         append(FUNC_RESOURCE_KEY, ModItems.WEIRWOOD_HANGING_SIGN_BLOCK);
         append(FUNC_RESOURCE_KEY, ModItems.QOHORY_SMELTERY);
+        append(FUNC_RESOURCE_KEY, ModItems.QOHORY_ANVIL);
     }
     static Supplier<ItemStack> LANNISTER_CHESTPLATE_SUPPLIER
             = () -> ModItems.getDecoratedStack(ModItems.LANNISTER_CHESTPLATE, ModItems.LANNISTER_CAPE_DECORATION);

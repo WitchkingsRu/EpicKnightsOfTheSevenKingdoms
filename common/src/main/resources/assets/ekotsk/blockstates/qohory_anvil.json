@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "ekotsk:block/qohory_anvil"
+    },
+    "facing=north": {
+      "model": "ekotsk:block/qohory_anvil",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "ekotsk:block/qohory_anvil",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "ekotsk:block/qohory_anvil",
+      "y": 180
+    }
+  }
+}

@@ -123,7 +123,11 @@ public class ModBlocks {
 
     public static final RegistrySupplier<Block> QOHORY_SMELTERY = BLOCKS.register("qohory_smeltery",
             () -> new QohorySmelteryBlock(BlockBehaviour.Properties.copy(Blocks.ANVIL).noOcclusion().strength(20.0F, 1200.0F).lightLevel(litBlockEmission(13)).requiresCorrectToolForDrops()));
+    public static final RegistrySupplier<Block> QOHORY_ANVIL = BLOCKS.register("qohory_anvil",
+            () -> new QohoryAnvilBlock(BlockBehaviour.Properties.copy(Blocks.ANVIL).noOcclusion().strength(20.0F, 1200.0F).requiresCorrectToolForDrops()));
+
     private static ToIntFunction<BlockState> litBlockEmission(int i) {
         return (blockState) -> (Boolean)blockState.getValue(BlockStateProperties.LIT) ? i : 0;
     }
+
 }
