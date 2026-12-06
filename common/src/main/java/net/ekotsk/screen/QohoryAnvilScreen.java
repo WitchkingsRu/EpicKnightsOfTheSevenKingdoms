@@ -9,12 +9,14 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.List;
 
@@ -23,8 +25,8 @@ public class QohoryAnvilScreen extends AbstractContainerScreen<QohoryAnvilMenu> 
             new ResourceLocation(ASOIAFMod.MOD_ID, "textures/gui/qohory_anvil.png");
 
     // Сетка рецептов (слева)
-    private static final int GRID_X = 12;
-    private static final int GRID_Y = 17;
+    private static final int GRID_X = 6;
+    private static final int GRID_Y = 18;
     private static final int CELL_SIZE = 14;
 
     // Скроллбар (по образу Loom: 12×15 на дорожке высотой 56)
@@ -162,28 +164,26 @@ public class QohoryAnvilScreen extends AbstractContainerScreen<QohoryAnvilMenu> 
         QohoryAnvilRecipe recipe = this.menu.getSelectedRecipe();
         if (recipe == null) return;
 
-        int ghosts = Math.min(recipe.getMaterialCount(), QohoryAnvilMenu.MAT_SLOTS);
-        ItemStack[] options = recipe.getMaterial().getItems();
-        if (options.length > 0) {
-            for (int i = 0; i < ghosts; i++) {
-                if (this.menu.getSlot(i).hasItem()) continue;
-                int sx = x + QohoryAnvilMenu.MAT_X + (i % 2) * QohoryAnvilMenu.MAT_DX;
-                int sy = y + QohoryAnvilMenu.MAT_Y + (i / 2) * QohoryAnvilMenu.MAT_DY;
-                RenderSystem.enableBlend();
-                RenderSystem.setShaderColor(1F, 1F, 1F, 0.35F);
-                if (recipe != null && !this.menu.hasMaterials(recipe)) {
-                    // Красноватый оттенок при нехватке материалов
-                    RenderSystem.setShaderColor(1F, 0.6F, 0.6F, 0.35F);
-                }
-                g.renderItem(options[0], sx, sy);
-                RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
-                RenderSystem.disableBlend();
-            }
-            // Сводка: "3 x Слиток"
-            String text = recipe.getMaterialCount() + " x " + options[0].getHoverName().getString();
-            int tx = x + QohoryAnvilMenu.MAT_X - 2;
-            int ty = y + QohoryAnvilMenu.MAT_Y + 3 * QohoryAnvilMenu.MAT_DY + 4;
-            g.drawString(this.font, text, tx - this.font.width(text), ty, 0xFFB8B0A0, false);
+        NonNullList<Ingredient> ingredients = recipe.getIngredients();
+        int ghosts = Math.min(ingredients.size(), QohoryAnvilMenu.MAT_SLOTS);
+
+        for (int i = 0; i < ghosts; i++) {
+            if (this.menu.getSlot(i).hasItem()) continue;
+
+            Ingredient ing = ingredients.get(i);
+            ItemStack[] options = ing.getItems();
+            if (options.length == 0) continue;
+
+            int sx = x + QohoryAnvilMenu.MAT_X + (i % 2) * QohoryAnvilMenu.MAT_DX;
+            int sy = y + QohoryAnvilMenu.MAT_Y + (i / 2) * QohoryAnvilMenu.MAT_DY;
+
+            // Если в слоте уже лежит подходящий предмет — он не пустой, и мы сюда не попали.
+            // Значит, слот пуст: рисуем призрак красноватым (материала нет).
+            RenderSystem.enableBlend();
+            RenderSystem.setShaderColor(1F, 0.6F, 0.6F, 0.35F);
+            g.renderItem(options[0], sx, sy);
+            RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
+            RenderSystem.disableBlend();
         }
     }
 

@@ -1,0 +1,9 @@
+{
+  "type": "ekotsk:qohory_anvil",
+  "ingredients": [
+    { "item": "ekotsk:valyrian_steel_ingot" },
+    { "item": "magistuarmory:steel_ingot" },
+    { "item": "magistuarmory:hilt" }
+  ],
+  "result": { "item": "ekotsk:valyrian_steel_stylet", "count": 1 }
+}

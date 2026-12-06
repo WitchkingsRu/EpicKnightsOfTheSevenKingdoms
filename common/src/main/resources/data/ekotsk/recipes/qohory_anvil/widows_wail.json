@@ -1,6 +1,0 @@
-{
-  "type": "ekotsk:qohory_anvil",
-  "ingredient": { "item": "ekotsk:valyrian_steel_ingot" },
-  "material_count": 3,
-  "result": { "item": "ekotsk:brightroar", "count": 1 }
-}

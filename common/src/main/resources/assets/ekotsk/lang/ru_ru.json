@@ -291,6 +291,8 @@
   "ekotsk.whitening_template.additions_slot_description": "",
 
   "block.ekotsk.qohory_smeltery": "Квохорская плавильня",
+  "block.ekotsk.qohory_anvil": "Квохорская наковальня",
+  "gui.ekotsk.forge": "Выковать",
 
   "itemGroup.magistuarmory.asoiaf_armor": "Доспехи ПЛИО",
   "itemGroup.magistuarmory.asoiaf_weapons": "Оружия ПЛИО"

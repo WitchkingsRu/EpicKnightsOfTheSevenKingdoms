@@ -45,6 +45,27 @@ public class ModItems extends ModItemsProvider {
     public static final @Nullable RegistrySupplier<MedievalWeaponItem> LADY_FORLORN = INSTANCE.addMedievalWeaponItem("lady_forlorn", new Item.Properties(), WEAK_VALYRIAN_STEEL, WeaponTypes.BASTARD_SWORD);
     public static final @Nullable RegistrySupplier<MedievalWeaponItem> HEARTSBANE = INSTANCE.addMedievalWeaponItem("heartsbane", new Item.Properties(), VALYRIAN_STEEL, WeaponTypes.ZWEIHANDER);
     public static final @Nullable RegistrySupplier<MedievalWeaponItem> SANDOQ = INSTANCE.addMedievalWeaponItem("sandoq", new Item.Properties(), WEAK_VALYRIAN_STEEL, WeaponTypes.BASTARD_SWORD);
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> WIDOW_WAIL = INSTANCE.addMedievalWeaponItem("oathkeeper", new Item.Properties(), WEAK_VALYRIAN_STEEL, WeaponTypes.BASTARD_SWORD);
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> OATHKEEPER = INSTANCE.addMedievalWeaponItem("widow_wail", new Item.Properties(), WEAK_VALYRIAN_STEEL, WeaponTypes.SHORT_SWORD);
+
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> VALYRIAN_STEEL_AHLSPIESS = INSTANCE.addMedievalWeaponItem("valyrian_steel_ahlspiess", new Item.Properties(), VALYRIAN_STEEL, WeaponTypes.AHLSPIESS);
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> VALYRIAN_STEEL_BASTARD_SWORD = INSTANCE.addMedievalWeaponItem("valyrian_steel_bastardsword", new Item.Properties(), VALYRIAN_STEEL, WeaponTypes.BASTARD_SWORD);
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> VALYRIAN_STEEL_CLAYMORE = INSTANCE.addMedievalWeaponItem("valyrian_steel_claymore", new Item.Properties(), VALYRIAN_STEEL, WeaponTypes.CLAYMORE);
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> VALYRIAN_STEEL_CONCAVE_HALBERD = INSTANCE.addMedievalWeaponItem("valyrian_steel_concavehalberd", new Item.Properties(), VALYRIAN_STEEL, WeaponTypes.CONCAVE_EDGED_HALBERD);
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> VALYRIAN_STEEL_FLAMEBERG = INSTANCE.addMedievalWeaponItem("valyrian_steel_flamebladedsword", new Item.Properties(), VALYRIAN_STEEL, WeaponTypes.FLAME_BLADED_SWORD);
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> VALYRIAN_STEEL_GUISARME = INSTANCE.addMedievalWeaponItem("valyrian_steel_guisarme", new Item.Properties(), VALYRIAN_STEEL, WeaponTypes.GUISARME);
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> VALYRIAN_STEEL_HEAVYMACE = INSTANCE.addMedievalWeaponItem("valyrian_steel_heavymace", new Item.Properties(), VALYRIAN_STEEL, WeaponTypes.HEAVY_MACE);
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> VALYRIAN_STEEL_HEAVY_WARHAMMER = INSTANCE.addMedievalWeaponItem("valyrian_steel_heavywarhammer", new Item.Properties(), VALYRIAN_STEEL, WeaponTypes.HEAVY_WAR_HAMMER);
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> VALYRIAN_STEEL_KATZBALGER = INSTANCE.addMedievalWeaponItem("valyrian_steel_katzbalger", new Item.Properties(), VALYRIAN_STEEL, WeaponTypes.KATZBALGER);
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> VALYRIAN_STEEL_LOCHABER_AXE = INSTANCE.addMedievalWeaponItem("valyrian_steel_lochaberaxe", new Item.Properties(), VALYRIAN_STEEL, WeaponTypes.LOCHABER_AXE);
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> VALYRIAN_STEEL_LUCERN_HAMMER = INSTANCE.addMedievalWeaponItem("valyrian_steel_lucernhammer", new Item.Properties(), VALYRIAN_STEEL, WeaponTypes.LUCERNE_HAMMER);
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> VALYRIAN_STEEL_MORGENSTERN = INSTANCE.addMedievalWeaponItem("valyrian_steel_morgenstern", new Item.Properties(), VALYRIAN_STEEL, WeaponTypes.MORNINGSTAR);
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> VALYRIAN_STEEL_RAPIER = INSTANCE.addMedievalWeaponItem("valyrian_steel_rapier", new Item.Properties(), VALYRIAN_STEEL, WeaponTypes.ESTOC);
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> VALYRIAN_STEEL_RANSEUR = INSTANCE.addMedievalWeaponItem("valyrian_steel_ranseur", new Item.Properties(), VALYRIAN_STEEL, WeaponTypes.RANSEUR);
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> VALYRIAN_STEEL_SHORTSWORD = INSTANCE.addMedievalWeaponItem("valyrian_steel_shortsword", new Item.Properties(), VALYRIAN_STEEL, WeaponTypes.SHORT_SWORD);
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> VALYRIAN_STEEL_STILETTO = INSTANCE.addMedievalWeaponItem("valyrian_steel_stylet", new Item.Properties(), VALYRIAN_STEEL, WeaponTypes.STILETTO);
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> VALYRIAN_STEEL_ZWEIHANDER = INSTANCE.addMedievalWeaponItem("valyrian_steel_zweihander", new Item.Properties(), VALYRIAN_STEEL, WeaponTypes.ZWEIHANDER);
+    public static final @Nullable RegistrySupplier<MedievalWeaponItem> VALYRIAN_STEEL_FLAIL = INSTANCE.addMedievalWeaponItem("valyrian_steel_chainmorgenstern", new Item.Properties(), VALYRIAN_STEEL, WeaponTypes.FLAIL);
 
     public static final @Nullable RegistrySupplier<MedievalArmorItem> LANNISTER_HELMET = INSTANCE.addMedievalArmorItem("lannister_helmet", ModArmorTypes.LANNISTER_HELMET, ArmorItem.Type.HELMET, new Item.Properties());
     public static final @Nullable RegistrySupplier<MedievalArmorItem> LANNISTER_LORD_HELMET = INSTANCE.addMedievalArmorItem("lannister_lord_helmet", ModArmorTypes.LANNISTER_LORD_HELMET, ArmorItem.Type.HELMET, new Item.Properties());

@@ -2,6 +2,7 @@ package net.ekotsk.screen;
 
 import net.ekotsk.recipe.ModRecipes;
 import net.ekotsk.recipe.QohoryAnvilRecipe;
+import net.minecraft.core.NonNullList;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
@@ -14,6 +15,7 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
@@ -132,19 +134,22 @@ public class QohoryAnvilMenu extends AbstractContainerMenu {
     }
 
     private boolean consumeMaterials(QohoryAnvilRecipe recipe) {
-        int remaining = recipe.getMaterialCount();
-        int[] take = new int[MAT_SLOTS];
-        for (int i = 0; i < MAT_SLOTS && remaining > 0; i++) {
+        NonNullList<Ingredient> ingredients = recipe.getIngredients();
+        // Рецепт не влезает в сетку — нечего расходовать
+        if (ingredients.size() > MAT_SLOTS) return false;
+
+        // 1) Проверяем все слоты ДО того, как что-то удалить
+        //    (иначе при неудаче на середине можно испортить инвентарь)
+        for (int i = 0; i < ingredients.size(); i++) {
             ItemStack stack = materials.getItem(i);
-            if (recipe.getMaterial().test(stack)) {
-                int t = Math.min(remaining, stack.getCount());
-                take[i] = t;
-                remaining -= t;
+            if (stack.isEmpty() || !ingredients.get(i).test(stack)) {
+                return false;
             }
         }
-        if (remaining > 0) return false;
-        for (int i = 0; i < MAT_SLOTS; i++) {
-            if (take[i] > 0) materials.removeItem(i, take[i]);
+
+        // 2) Слоты рецепта совпали — снимаем по одному предмету из каждого
+        for (int i = 0; i < ingredients.size(); i++) {
+            materials.removeItem(i, 1);
         }
         return true;
     }

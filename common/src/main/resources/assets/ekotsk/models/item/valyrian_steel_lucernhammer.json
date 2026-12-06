@@ -1,0 +1,6 @@
+{
+  "parent": "magistuarmory:item/iron_lucernhammer",
+  "textures": {
+    "layer0": "ekotsk:item/valyrian_steel_lucernhammer"
+  }
+}

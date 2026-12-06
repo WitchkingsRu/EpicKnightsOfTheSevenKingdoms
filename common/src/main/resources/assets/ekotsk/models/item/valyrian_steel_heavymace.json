@@ -1,0 +1,7 @@
+{
+  "parent": "magistuarmory:item/iron_heavymace",
+  "textures": {
+    "0": "ekotsk:item/valyrian_steel_heavymace",
+	"particle": "ekotsk:item/valyrian_steel_heavymace"
+  }
+}

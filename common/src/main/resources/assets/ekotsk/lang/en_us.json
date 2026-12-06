@@ -60,6 +60,8 @@
   "item.ekotsk.vigilance": "Vigilance",
   "item.ekotsk.longclaw": "Longclaw",
   "item.ekotsk.orphanmaker": "Orphan-maker",
+  "item.ekotsk.widow_wail": "Widow's Wail",
+  "item.ekotsk.oathkeeper": "Oathkeeper",
 
   "item.ekotsk.lannister_helmet": "Lannister Footman Helmet",
   "item.ekotsk.lannister_chestplate": "Lannister Footman Chestplate",
@@ -293,6 +295,8 @@
   "block.ekotsk.weirwood_sapling": "Weirwood Sapling",
 
   "block.ekotsk.qohory_smeltery": "Qohory Smeltery",
+  "block.ekotsk.qohory_anvil": "Qohory Anvil",
+  "gui.ekotsk.forge": "Forge",
 
   "ekotsk.whitening_template.applies_to": "Some types of armor from Epic Knights",
   "ekotsk.whitening_template.ingredients": "White Dye",

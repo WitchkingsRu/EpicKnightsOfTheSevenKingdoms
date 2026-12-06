@@ -1,5 +1,7 @@
 package net.ekotsk.recipe;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
 import net.minecraft.core.NonNullList;
@@ -13,29 +15,41 @@ import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 
 public class QohoryAnvilRecipe implements Recipe<Container> {
+    public static final int MAX_SLOTS = 6;
+
     private final ResourceLocation id;
     private final ItemStack result;
-    private final Ingredient material;
-    private final int materialCount;
+    private final NonNullList<Ingredient> ingredients; // один ингредиент = один слот
 
-    public QohoryAnvilRecipe(ResourceLocation id, ItemStack result, Ingredient material, int materialCount) {
+    public QohoryAnvilRecipe(ResourceLocation id, ItemStack result, NonNullList<Ingredient> ingredients) {
+        if (ingredients.isEmpty()) {
+            throw new IllegalArgumentException("Anvil recipe must have at least one ingredient");
+        }
+        if (ingredients.size() > MAX_SLOTS) {
+            throw new IllegalArgumentException("Anvil recipe supports at most " + MAX_SLOTS + " ingredients");
+        }
         this.id = id;
         this.result = result;
-        this.material = material;
-        // [ИЗМЕНЕНИЕ #4b] защита от 0 и отрицательных значений в JSON
-        this.materialCount = Math.max(1, materialCount);
+        this.ingredients = ingredients;
     }
 
     @Override
     public boolean matches(Container container, Level level) {
-        int count = 0;
-        for (int i = 0; i < container.getContainerSize(); i++) {
+        int containerSize = container.getContainerSize();
+        // рецепт не влезет в контейнер — не совпадение
+        if (ingredients.size() > containerSize) return false;
+
+        for (int i = 0; i < containerSize; i++) {
             ItemStack stack = container.getItem(i);
-            if (material.test(stack)) {
-                count += stack.getCount();
+            if (i < ingredients.size()) {
+                // слот i должен содержать именно i-й ингредиент рецепта
+                if (!ingredients.get(i).test(stack)) return false;
+            } else {
+                // лишние слоты (сверх заданных рецептом) должны быть пустыми
+                if (!stack.isEmpty()) return false;
             }
         }
-        return count >= materialCount;
+        return true;
     }
 
     @Override
@@ -53,18 +67,14 @@ public class QohoryAnvilRecipe implements Recipe<Container> {
         return result.copy();
     }
 
-    // [ИЗМЕНЕНИЕ #1] в 1.20.1 метод абстрактный в Recipe — без него класс не компилируется
     @Override
     public ItemStack getToastSymbol() {
-        return result.copy(); // либо new ItemStack(ModBlocks.QOHORY_ANVIL.get())
+        return result.copy();
     }
 
-    // [ИЗМЕНЕНИЕ #2] дефолт возвращает пустой список; нужно для JEI/REI и для Screen
     @Override
     public NonNullList<Ingredient> getIngredients() {
-        NonNullList<Ingredient> list = NonNullList.create();
-        list.add(material);
-        return list;
+        return ingredients;
     }
 
     @Override
@@ -76,47 +86,65 @@ public class QohoryAnvilRecipe implements Recipe<Container> {
     @Override
     public RecipeType<?> getType() { return ModRecipes.QOHORY_ANVIL_RECIPE.get(); }
 
-    public Ingredient getMaterial() { return material; }
-    public int getMaterialCount() { return materialCount; }
+    /** Ингредиент для конкретного слота (Ingredient.EMPTY, если слот не задан). */
+    public Ingredient getIngredient(int slot) {
+        return slot >= 0 && slot < ingredients.size() ? ingredients.get(slot) : Ingredient.EMPTY;
+    }
+
     public ItemStack getResult() { return result.copy(); }
 
     public static class Type implements RecipeType<QohoryAnvilRecipe> {
         public static final String ID = "qohory_anvil";
-        // [ИЗМЕНЕНИЕ #6] INSTANCE удалён: регистрация идёт через Type::new
     }
 
     public static class Serializer implements RecipeSerializer<QohoryAnvilRecipe> {
 
         @Override
         public QohoryAnvilRecipe fromJson(ResourceLocation id, JsonObject json) {
-            // [ИЗМЕНЕНИЕ #5] внятная ошибка вместо NPE
-            if (!json.has("ingredient")) {
-                throw new JsonSyntaxException("Missing ingredient, expected to find a string, object or array");
+            if (!json.has("ingredients")) {
+                throw new JsonSyntaxException("Missing 'ingredients', expected an array of ingredients (max " + MAX_SLOTS + ")");
             }
-            Ingredient ingredient = Ingredient.fromJson(json.get("ingredient"));
-            // [ИЗМЕНЕНИЕ #4] material_count теперь опционален (дефолт 1)
-            int materialCount = GsonHelper.getAsInt(json, "material_count", 1);
+            JsonArray array = GsonHelper.getAsJsonArray(json, "ingredients");
+            if (array.size() == 0) {
+                throw new JsonSyntaxException("'ingredients' must not be empty");
+            }
+            if (array.size() > MAX_SLOTS) {
+                throw new JsonSyntaxException("'ingredients' must contain at most " + MAX_SLOTS + " entries (got " + array.size() + ")");
+            }
+            NonNullList<Ingredient> ingredients = NonNullList.create();
+            for (JsonElement el : array) {
+                ingredients.add(Ingredient.fromJson(el));
+            }
+
             if (!json.has("result")) {
-                throw new JsonSyntaxException("Missing result, expected to find an object");
+                throw new JsonSyntaxException("Missing 'result', expected to find an object");
             }
             ItemStack result = ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(json, "result"));
-            return new QohoryAnvilRecipe(id, result, ingredient, materialCount);
+
+            return new QohoryAnvilRecipe(id, result, ingredients);
         }
 
         @Override
         public QohoryAnvilRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buf) {
-            // [ИЗМЕНЕНИЕ #3] group убран: у рецепта его нет, getGroup() всегда ""
-            Ingredient ingredient = Ingredient.fromNetwork(buf);
+            int size = buf.readVarInt();
+            if (size <= 0 || size > MAX_SLOTS) {
+                throw new IllegalArgumentException("Invalid anvil ingredient count from network: " + size);
+            }
+            NonNullList<Ingredient> ingredients = NonNullList.create();
+            for (int i = 0; i < size; i++) {
+                ingredients.add(Ingredient.fromNetwork(buf));
+            }
             ItemStack result = buf.readItem();
-            int materialCount = buf.readVarInt();
-            return new QohoryAnvilRecipe(id, result, ingredient, materialCount);
+            return new QohoryAnvilRecipe(id, result, ingredients);
         }
 
         @Override
         public void toNetwork(FriendlyByteBuf buf, QohoryAnvilRecipe recipe) {
-            recipe.material.toNetwork(buf);
+            buf.writeVarInt(recipe.ingredients.size());
+            for (Ingredient ingredient : recipe.ingredients) {
+                ingredient.toNetwork(buf);
+            }
             buf.writeItem(recipe.result);
-            buf.writeVarInt(recipe.materialCount);
         }
     }
 }

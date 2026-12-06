@@ -1,0 +1,14 @@
+{
+  "parent": "magistuarmory:item/iron_estoc",
+  "textures": {
+    "layer0": "ekotsk:item/valyrian_steel_rapier"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "blocking": 1
+      },
+      "model": "ekotsk:item/valyrian_steel_rapier_blocking"
+    }
+  ]
+}
