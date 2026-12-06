@@ -8,6 +8,7 @@ import net.ekotsk.misc.ModParticles;
 import net.ekotsk.misc.ModWoodTypes;
 import net.ekotsk.misc.WeirwoodSapParticle;
 import net.ekotsk.screen.ModMenuTypes;
+import net.ekotsk.screen.QohoryAnvilScreen;
 import net.ekotsk.screen.QohorySmelteryScreen;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
@@ -36,6 +37,7 @@ public class ASOIAFModForgeClient {
     static void setup(FMLClientSetupEvent event) {
         ASOIAFModClient.clientSetup();
         MenuRegistry.registerScreenFactory(ModMenuTypes.QOHORY_SMELTERY_MENU.get(), QohorySmelteryScreen::new);
+        MenuRegistry.registerScreenFactory(ModMenuTypes.QOHORY_ANVIL_MENU.get(), QohoryAnvilScreen::new);
         LOGGER.info("Screens registered.");
     }
     static void registerParticles(RegisterParticleProvidersEvent event) {

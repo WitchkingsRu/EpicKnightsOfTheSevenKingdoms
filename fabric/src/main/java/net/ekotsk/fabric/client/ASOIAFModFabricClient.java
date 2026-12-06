@@ -8,6 +8,7 @@ import net.ekotsk.misc.ModParticles;
 import net.ekotsk.misc.WeirwoodSapParticle;
 import net.ekotsk.screen.ModMenuTypes;
 import net.ekotsk.screen.QohorySmelteryScreen;
+import net.ekotsk.screen.QohoryAnvilScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
@@ -28,6 +29,7 @@ public final class ASOIAFModFabricClient implements ClientModInitializer {
                 WeirwoodSapParticle.Provider::new);
         LOGGER.info("Particles registered.");
         MenuRegistry.registerScreenFactory(ModMenuTypes.QOHORY_SMELTERY_MENU.get(), QohorySmelteryScreen::new);
+        MenuRegistry.registerScreenFactory(ModMenuTypes.QOHORY_ANVIL_MENU.get(), QohoryAnvilScreen::new);
         LOGGER.info("Screens registered.");
         LOGGER.info("Client initialized successfully.");
                 // This entrypoint is suitable for setting up client-specific logic, such as rendering.
