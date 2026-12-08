@@ -24,19 +24,16 @@ public class QohoryAnvilScreen extends AbstractContainerScreen<QohoryAnvilMenu> 
     private static final ResourceLocation TEXTURE =
             new ResourceLocation(ASOIAFMod.MOD_ID, "textures/gui/qohory_anvil.png");
 
-    // Сетка рецептов (слева)
     private static final int GRID_X = 6;
     private static final int GRID_Y = 18;
     private static final int CELL_SIZE = 14;
 
-    // Скроллбар (по образу Loom: 12×15 на дорожке высотой 56)
     private static final int SCROLLER_WIDTH = 12;
     private static final int SCROLLER_HEIGHT = 15;
     private static final int SCROLLER_X = 74;
     private static final int SCROLLER_TRACK_Y = 17;
     private static final int SCROLLER_TRACK_HEIGHT = 56;
 
-    // Превью (в центре, 44×44)
     private static final int PREV_X = 68;
     private static final int PREV_Y = 18;
     private static final int PREV_SIZE = 44;
@@ -68,8 +65,6 @@ public class QohoryAnvilScreen extends AbstractContainerScreen<QohoryAnvilMenu> 
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        // Обновляем состояние кнопки каждый кадр:
-        // активна, только если выбран рецепт И в слотах достаточно материалов
         QohoryAnvilRecipe selected = this.menu.getSelectedRecipe();
         this.forgeButton.active = selected != null && this.menu.hasMaterials(selected);
 
@@ -114,8 +109,6 @@ public class QohoryAnvilScreen extends AbstractContainerScreen<QohoryAnvilMenu> 
                 boolean isHovered = mouseX >= cellX && mouseY >= cellY
                         && mouseX < cellX + CELL_SIZE && mouseY < cellY + CELL_SIZE;
                 boolean isSelected = idx == selectedIdx;
-
-                // Три варианта фона, как в Loom: обычный / hover / selected
                 int bgV;
                 if (isSelected) bgV = this.imageHeight + CELL_SIZE * 2;
                 else if (isHovered) bgV = this.imageHeight + CELL_SIZE;
@@ -123,11 +116,9 @@ public class QohoryAnvilScreen extends AbstractContainerScreen<QohoryAnvilMenu> 
 
                 g.blit(TEXTURE, cellX, cellY, 0, bgV, CELL_SIZE, CELL_SIZE);
 
-                // Иконка результата в клетке
                 ItemStack result = recipes.get(idx).getResultItem(this.minecraft.level.registryAccess());
                 int iconX = cellX + (CELL_SIZE - 16) / 2;
                 int iconY = cellY + (CELL_SIZE - 16) / 2;
-                // Масштаб уменьшаем до 10×10, чтобы поместить 16px итем в 14px клетку
                 PoseStack pose = g.pose();
                 pose.pushPose();
                 pose.translate(iconX + 1.5F, iconY + 1.5F, 0F);
@@ -141,7 +132,6 @@ public class QohoryAnvilScreen extends AbstractContainerScreen<QohoryAnvilMenu> 
     private void renderScroller(GuiGraphics g, int x, int y) {
         boolean canScroll = totalRowCount() > QohoryAnvilMenu.GRID_ROWS;
         int m = (int) ((SCROLLER_TRACK_HEIGHT - SCROLLER_HEIGHT) * this.scrollOffs);
-        // В текстуре: imageWidth+0 = обычный скроллер, imageWidth+12 = отключенный
         int u = canScroll ? this.imageWidth : this.imageWidth + SCROLLER_WIDTH;
         g.blit(TEXTURE, x + SCROLLER_X, y + SCROLLER_TRACK_Y + m, u, 0, SCROLLER_WIDTH, SCROLLER_HEIGHT);
     }
@@ -177,8 +167,6 @@ public class QohoryAnvilScreen extends AbstractContainerScreen<QohoryAnvilMenu> 
             int sx = x + QohoryAnvilMenu.MAT_X + (i % 2) * QohoryAnvilMenu.MAT_DX;
             int sy = y + QohoryAnvilMenu.MAT_Y + (i / 2) * QohoryAnvilMenu.MAT_DY;
 
-            // Если в слоте уже лежит подходящий предмет — он не пустой, и мы сюда не попали.
-            // Значит, слот пуст: рисуем призрак красноватым (материала нет).
             RenderSystem.enableBlend();
             RenderSystem.setShaderColor(1F, 0.6F, 0.6F, 0.35F);
             g.renderItem(options[0], sx, sy);
@@ -187,12 +175,10 @@ public class QohoryAnvilScreen extends AbstractContainerScreen<QohoryAnvilMenu> 
         }
     }
 
-    // ===== Ввод: клик по сетке, клик по скроллбару, перетаскивание, колесо =====
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         this.scrolling = false;
 
-        // Клик по сетке рецептов
         int gridAbsX = this.leftPos + GRID_X;
         int gridAbsY = this.topPos + GRID_Y;
         if (button == 0 && mouseX >= gridAbsX && mouseY >= gridAbsY
@@ -211,7 +197,6 @@ public class QohoryAnvilScreen extends AbstractContainerScreen<QohoryAnvilMenu> 
             }
         }
 
-        // Клик по дорожке скроллбара — начинаем тянуть
         int scAbsX = this.leftPos + SCROLLER_X;
         int scAbsY = this.topPos + SCROLLER_TRACK_Y;
         if (button == 0 && mouseX >= scAbsX && mouseX < scAbsX + SCROLLER_WIDTH
@@ -251,12 +236,9 @@ public class QohoryAnvilScreen extends AbstractContainerScreen<QohoryAnvilMenu> 
                 || mouseX >= (double) (guiLeft + this.imageWidth) || mouseY >= (double) (guiTop + this.imageHeight);
     }
 
-    // ===== Тултипы для клеток сетки и превью =====
     @Override
     protected void renderTooltip(GuiGraphics g, int mouseX, int mouseY) {
         super.renderTooltip(g, mouseX, mouseY);
-
-        // Тултип превью
         QohoryAnvilRecipe recipe = this.menu.getSelectedRecipe();
         if (recipe != null) {
             int x = this.leftPos + PREV_X;
@@ -268,7 +250,6 @@ public class QohoryAnvilScreen extends AbstractContainerScreen<QohoryAnvilMenu> 
             }
         }
 
-        // Тултип клетки сетки
         List<QohoryAnvilRecipe> recipes = this.menu.getRecipes();
         int gridAbsX = this.leftPos + GRID_X;
         int gridAbsY = this.topPos + GRID_Y;

@@ -34,7 +34,6 @@ public class QohoryAnvilMenu extends AbstractContainerMenu {
     public static final int INV_Y = 84;
     public static final int HOTBAR_Y = 142;
 
-    // Слоты материалов — справа (2 столбца × 3 ряда)
     public static final int MAT_X = 138;
     public static final int MAT_Y = 17;
     public static final int MAT_DX = 18;
@@ -46,7 +45,7 @@ public class QohoryAnvilMenu extends AbstractContainerMenu {
     private final ContainerLevelAccess access;
     private final Level level;
     private final List<QohoryAnvilRecipe> recipes;
-    private final ContainerData data; // хранит selectedRecipeIndex
+    private final ContainerData data;
 
     public QohoryAnvilMenu(int containerId, Inventory inv) {
         this(containerId, inv, new SimpleContainer(MAT_SLOTS),
@@ -66,8 +65,6 @@ public class QohoryAnvilMenu extends AbstractContainerMenu {
                 level.getRecipeManager().getAllRecipesFor(ModRecipes.QOHORY_ANVIL_RECIPE.get()));
         list.sort(Comparator.comparing((QohoryAnvilRecipe r) -> r.getId().toString()));
         this.recipes = list;
-
-        // Слоты материалов
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 2; col++) {
                 this.addSlot(new Slot(materials, col + row * 2,
@@ -75,18 +72,14 @@ public class QohoryAnvilMenu extends AbstractContainerMenu {
                         MAT_Y + row * MAT_DY));
             }
         }
-        // Инвентарь
         for (int row = 0; row < 3; row++)
             for (int col = 0; col < 9; col++)
                 this.addSlot(new Slot(inv, col + row * 9 + 9, INV_X + col * 18, INV_Y + row * 18));
-        // Хотбар
         for (int col = 0; col < 9; col++)
             this.addSlot(new Slot(inv, col, INV_X + col * 18, HOTBAR_Y));
-
-        // Синхронизация выбранного рецепта между клиентом и сервером
         this.addDataSlots(data);
-        // Значение -1 означает "рецепт не выбран"
         if (this.data.get(0) == 0) this.data.set(0, -1);
+        this.broadcastFullState();
     }
 
     public List<QohoryAnvilRecipe> getRecipes() { return recipes; }
@@ -100,12 +93,9 @@ public class QohoryAnvilMenu extends AbstractContainerMenu {
         return recipe != null && recipe.matches(materials, level);
     }
 
-    // ===== Обработка кликов по сетке и кнопке FORGE =====
     @Override
     public boolean clickMenuButton(Player player, int id) {
         if (id == FORGE_BUTTON_ID) {
-            // Кнопка FORGE — выполняем только если материалы на месте
-            // (серверная защита: даже если клиент обманет active-флаг)
             QohoryAnvilRecipe recipe = getSelectedRecipe();
             if (recipe != null && hasMaterials(recipe)) {
                 forge(player);
@@ -113,7 +103,6 @@ public class QohoryAnvilMenu extends AbstractContainerMenu {
             }
             return false;
         }
-        // Клик по сетке рецептов — ЛЮБОЙ рецепт выбирается независимо от наличия материалов
         if (id >= 0 && id < recipes.size()) {
             this.data.set(0, id);
             return true;
@@ -135,19 +124,13 @@ public class QohoryAnvilMenu extends AbstractContainerMenu {
 
     private boolean consumeMaterials(QohoryAnvilRecipe recipe) {
         NonNullList<Ingredient> ingredients = recipe.getIngredients();
-        // Рецепт не влезает в сетку — нечего расходовать
         if (ingredients.size() > MAT_SLOTS) return false;
-
-        // 1) Проверяем все слоты ДО того, как что-то удалить
-        //    (иначе при неудаче на середине можно испортить инвентарь)
         for (int i = 0; i < ingredients.size(); i++) {
             ItemStack stack = materials.getItem(i);
             if (stack.isEmpty() || !ingredients.get(i).test(stack)) {
                 return false;
             }
         }
-
-        // 2) Слоты рецепта совпали — снимаем по одному предмету из каждого
         for (int i = 0; i < ingredients.size(); i++) {
             materials.removeItem(i, 1);
         }

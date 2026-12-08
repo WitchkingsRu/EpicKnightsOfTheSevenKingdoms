@@ -48,15 +48,14 @@ public class QohoryAnvilBlock extends Block implements EntityBlock {
     public InteractionResult use(BlockState state, Level level, BlockPos pos,
                                  Player player, InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide()) {
-            return InteractionResult.SUCCESS; // на клиенте только "взмах", экран откроет сервер
+            return InteractionResult.SUCCESS;
         }
         if (level.getBlockEntity(pos) instanceof QohoryAnvilBlockEntity anvil) {
-            player.openMenu(anvil); // BE сам является MenuProvider
+            player.openMenu(anvil);
         }
         return InteractionResult.CONSUME;
     }
 
-    // ===== Выпадение содержимого при поломке =====
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock())) {

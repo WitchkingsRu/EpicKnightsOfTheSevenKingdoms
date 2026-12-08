@@ -49,11 +49,11 @@ public class QohorySmelteryScreen extends AbstractContainerScreen<QohorySmeltery
             guiGraphics.blit(
                     TEXTURE,
                     fireX,
-                    fireY + yOffset,       // Сдвигаем Y на экране
+                    fireY + yOffset,
                     textureFireU,
-                    textureFireV + yOffset, // Сдвигаем V на текстуре (берем нижние пиксели)
-                    14,                    // Ширина значка огня
-                    burnProgress           // Высота, которую нужно отрисовать
+                    textureFireV + yOffset,
+                    14,
+                    burnProgress
             );
         }
     }
