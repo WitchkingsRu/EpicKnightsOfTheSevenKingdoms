@@ -54,6 +54,24 @@ public class ModBannerPatterns {
     public static final RegistrySupplier<BannerPattern> FLAYED_MAN;
     public static final RegistrySupplier<BannerPattern> LIZARD;
     public static final RegistrySupplier<BannerPattern> LILIES;
+    public static final RegistrySupplier<BannerPattern> BLOODFIELD;
+    public static final RegistrySupplier<BannerPattern> BOLTON;
+    public static final RegistrySupplier<BannerPattern> WOMAN;
+    public static final RegistrySupplier<BannerPattern> RIBBON;
+    public static final RegistrySupplier<BannerPattern> HAIR;
+    public static final RegistrySupplier<BannerPattern> MERMAID;
+    public static final RegistrySupplier<BannerPattern> BEAR;
+    public static final RegistrySupplier<BannerPattern> CRABS;
+    public static final RegistrySupplier<BannerPattern> NIGHTINGALE;
+    public static final RegistrySupplier<BannerPattern> THREE_RAVENS;
+    public static final RegistrySupplier<BannerPattern> THREE_HEARTS;
+    public static final RegistrySupplier<BannerPattern> BAT;
+    public static final RegistrySupplier<BannerPattern> THREE_BATS;
+    public static final RegistrySupplier<BannerPattern> BOTTOM_WAVE;
+    public static final RegistrySupplier<BannerPattern> MIDDLE_WAVE;
+    public static final RegistrySupplier<BannerPattern> ACORNS;
+    public static final RegistrySupplier<BannerPattern> JUMPING_FISH;
+    public static final RegistrySupplier<BannerPattern> CROWN;
 
     public static RegistrySupplier<BannerPattern> add(String name) {
         HeraldryRegistry.register(name);
@@ -110,5 +128,23 @@ public class ModBannerPatterns {
         FLAYED_MAN = add("flayed_man");
         LIZARD = add("lizard");
         LILIES = add("lilies");
+        BOLTON = add("bolton");
+        BLOODFIELD = add("bloodfield");
+        WOMAN = add("woman");
+        HAIR = add("hair");
+        RIBBON = add("ribbon");
+        MERMAID = add("mermaid");
+        BEAR = add("bear");
+        CRABS = add("crabs");
+        NIGHTINGALE = add("nightingale");
+        THREE_RAVENS = add("three_ravens");
+        THREE_HEARTS = add("three_hearts");
+        BAT = add("bat");
+        THREE_BATS = add("three_bats");
+        BOTTOM_WAVE = add("bottom_wave");
+        MIDDLE_WAVE = add("middle_wave");
+        ACORNS = add("acorns");
+        CROWN = add("crown");
+        JUMPING_FISH = add("jumping_fish");
     }
 }

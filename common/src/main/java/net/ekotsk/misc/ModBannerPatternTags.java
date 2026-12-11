@@ -51,6 +51,25 @@ public class ModBannerPatternTags {
     public static final TagKey<BannerPattern> FLAYED_MAN_PATTERN = create("flayed_man");
     public static final TagKey<BannerPattern> LIZARD_PATTERN = create("lizard");
     public static final TagKey<BannerPattern> LILIES_PATTERN = create("lilies");
+    public static final TagKey<BannerPattern> BOLTON_PATTERN = create("bolton");
+    public static final TagKey<BannerPattern> BLOODFIELD_PATTERN = create("bloodfield");
+    public static final TagKey<BannerPattern> WOMAN_PATTERN = create("woman");
+    public static final TagKey<BannerPattern> HAIR_PATTERN = create("hair");
+    public static final TagKey<BannerPattern> RIBBON_PATTERN = create("ribbon");
+    public static final TagKey<BannerPattern> THREE_HEARTS_PATTERN = create("three_hearts");
+    public static final TagKey<BannerPattern> THREE_RAVENS_PATTERN = create("three_ravens");
+    public static final TagKey<BannerPattern> NIGHTINGALE_PATTERN = create("nightingale");
+    public static final TagKey<BannerPattern> CRABS_PATTERN = create("crabs");
+    public static final TagKey<BannerPattern> MERMAID_PATTERN = create("mermaid");
+    public static final TagKey<BannerPattern> BEAR_PATTERN = create("bear");
+    public static final TagKey<BannerPattern> BAT_PATTERN = create("bat");
+    public static final TagKey<BannerPattern> THREE_BATS_PATTERN = create("three_bats");
+    public static final TagKey<BannerPattern> BOTTOM_WAVE_PATTERN = create("bottom_wave");
+    public static final TagKey<BannerPattern> MIDDLE_WAVE_PATTERN = create("middle_wave");
+    public static final TagKey<BannerPattern> ACORNS_PATTERN = create("acorns");
+    public static final TagKey<BannerPattern> JUMPING_FISH_PATTERN = create("jumping_fish");
+    public static final TagKey<BannerPattern> CROWN_PATTERN = create("crown");
+
     private static TagKey<BannerPattern> create(String name) {
         return TagKey.create(Registries.BANNER_PATTERN, new ResourceLocation(ASOIAFMod.MOD_ID, "pattern_item/" + name));
     }
