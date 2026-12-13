@@ -48,7 +48,26 @@ public class HeraldryRegistry {
             "flaying_cross",
             "flayed_man",
             "lizard",
-            "lilies"
+            "lilies",
+            "bolton",
+            "bloodfield",
+            "woman",
+            "hair",
+            "ribbon",
+            "mermaid",
+            "bear",
+            "crabs",
+            "nightingale",
+            "three_ravens",
+            "three_hearts",
+            "bat",
+            "three_bats",
+            "bottom_wave",
+            "middle_wave",
+            "acorns",
+            "crown",
+            "jumping_fish",
+            "diamonds"
             ));
 
     public static void register(String name) {

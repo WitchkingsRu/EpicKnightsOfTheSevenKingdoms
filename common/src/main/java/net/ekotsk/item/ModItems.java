@@ -226,6 +226,25 @@ public class ModItems extends ModItemsProvider {
     public static final RegistrySupplier<Item> FLAYED_MAN_PATTERN = INSTANCE.addIngredientItem("flayed_man_pattern", () -> new BannerPatternItem(ModBannerPatternTags.FLAYED_MAN_PATTERN, new Item.Properties().stacksTo(1)));
     public static final RegistrySupplier<Item> LIZARD_PATTERN = INSTANCE.addIngredientItem("lizard_pattern", () -> new BannerPatternItem(ModBannerPatternTags.LIZARD_PATTERN, new Item.Properties().stacksTo(1)));
     public static final RegistrySupplier<Item> LILIES_PATTERN = INSTANCE.addIngredientItem("lilies_pattern", () -> new BannerPatternItem(ModBannerPatternTags.LILIES_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> BOLTON_PATTERN = INSTANCE.addIngredientItem("bolton_pattern", () -> new BannerPatternItem(ModBannerPatternTags.BOLTON_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> BLOODFIELD_PATTERN = INSTANCE.addIngredientItem("bloodfield_pattern", () -> new BannerPatternItem(ModBannerPatternTags.BLOODFIELD_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> WOMAN_PATTERN = INSTANCE.addIngredientItem("woman_pattern", () -> new BannerPatternItem(ModBannerPatternTags.WOMAN_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> HAIR_PATTERN = INSTANCE.addIngredientItem("hair_pattern", () -> new BannerPatternItem(ModBannerPatternTags.HAIR_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> RIBBON_PATTERN = INSTANCE.addIngredientItem("ribbon_pattern", () -> new BannerPatternItem(ModBannerPatternTags.RIBBON_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> BEAR_PATTERN = INSTANCE.addIngredientItem("bear_pattern", () -> new BannerPatternItem(ModBannerPatternTags.BEAR_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> CRABS_PATTERN = INSTANCE.addIngredientItem("crabs_pattern", () -> new BannerPatternItem(ModBannerPatternTags.CRABS_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> NIGHTINGALE_PATTERN = INSTANCE.addIngredientItem("nightingale_pattern", () -> new BannerPatternItem(ModBannerPatternTags.NIGHTINGALE_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> THREE_HEARTS_PATTERN = INSTANCE.addIngredientItem("three_hearts_pattern", () -> new BannerPatternItem(ModBannerPatternTags.THREE_HEARTS_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> THREE_RAVENS_PATTERN = INSTANCE.addIngredientItem("three_ravens_pattern", () -> new BannerPatternItem(ModBannerPatternTags.THREE_RAVENS_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> MERMAID_PATTERN = INSTANCE.addIngredientItem("mermaid_pattern", () -> new BannerPatternItem(ModBannerPatternTags.MERMAID_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> BAT_PATTERN = INSTANCE.addIngredientItem("bat_pattern", () -> new BannerPatternItem(ModBannerPatternTags.BAT_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> THREE_BATS_PATTERN = INSTANCE.addIngredientItem("three_bats_pattern", () -> new BannerPatternItem(ModBannerPatternTags.THREE_BATS_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> MIDDLE_WAVE_PATTERN = INSTANCE.addIngredientItem("middle_wave_pattern", () -> new BannerPatternItem(ModBannerPatternTags.MIDDLE_WAVE_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> BOTTOM_WAVE_PATTERN = INSTANCE.addIngredientItem("bottom_wave_pattern", () -> new BannerPatternItem(ModBannerPatternTags.BOTTOM_WAVE_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> ACORNS_PATTERN = INSTANCE.addIngredientItem("acorns_pattern", () -> new BannerPatternItem(ModBannerPatternTags.ACORNS_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> JUMPING_FISH_PATTERN = INSTANCE.addIngredientItem("jumping_fish_pattern", () -> new BannerPatternItem(ModBannerPatternTags.JUMPING_FISH_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> CROWN_PATTERN = INSTANCE.addIngredientItem("crown_pattern", () -> new BannerPatternItem(ModBannerPatternTags.CROWN_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> DIAMONDS_PATTERN = INSTANCE.addIngredientItem("diamonds_pattern", () -> new BannerPatternItem(ModBannerPatternTags.DIAMONDS_PATTERN, new Item.Properties().stacksTo(1)));
 
     public static final RegistrySupplier<Item> BLACK_LEATHER = INSTANCE.addIngredientItem("black_leather", () -> new Item(new Item.Properties()));
     public static final RegistrySupplier<Item> BLACK_WOOLEN_FABRIC = INSTANCE.addIngredientItem("black_woolen_fabric", () -> new Item(new Item.Properties()));
