@@ -251,6 +251,9 @@ public class ModItems extends ModItemsProvider {
     public static final RegistrySupplier<Item> INVERTED_CHEVRON_PATTERN = INSTANCE.addIngredientItem("inverted_chevron_pattern", () -> new BannerPatternItem(ModBannerPatternTags.INVERTED_CHEVRON_PATTERN, new Item.Properties().stacksTo(1)));
     public static final RegistrySupplier<Item> THREE_CHEVRONELS_PATTERN = INSTANCE.addIngredientItem("three_chevronels_pattern", () -> new BannerPatternItem(ModBannerPatternTags.THREE_CHEVRONELS_PATTERN, new Item.Properties().stacksTo(1)));
     public static final RegistrySupplier<Item> UNICORN_PATTERN = INSTANCE.addIngredientItem("unicorn_pattern", () -> new BannerPatternItem(ModBannerPatternTags.UNICORN_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> BITTERSTEEL_PATTERN = INSTANCE.addIngredientItem("bittersteel_pattern", () -> new BannerPatternItem(ModBannerPatternTags.BITTERSTEEL_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> BLOODRAVEN_PATTERN = INSTANCE.addIngredientItem("bloodraven_pattern", () -> new BannerPatternItem(ModBannerPatternTags.BLOODRAVEN_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> DUNCAN_PATTERN = INSTANCE.addIngredientItem("duncan_pattern", () -> new BannerPatternItem(ModBannerPatternTags.DUNCAN_PATTERN, new Item.Properties().stacksTo(1)));
 
     public static final RegistrySupplier<Item> BLACK_LEATHER = INSTANCE.addIngredientItem("black_leather", () -> new Item(new Item.Properties()));
     public static final RegistrySupplier<Item> BLACK_WOOLEN_FABRIC = INSTANCE.addIngredientItem("black_woolen_fabric", () -> new Item(new Item.Properties()));

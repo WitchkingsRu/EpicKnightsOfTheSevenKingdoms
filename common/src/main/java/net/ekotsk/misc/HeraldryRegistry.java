@@ -73,7 +73,10 @@ public class HeraldryRegistry {
             "three_circles",
             "ten_circles",
             "three_chevronels",
-            "unicorn"
+            "unicorn",
+            "bittersteel",
+            "bloodraven",
+            "duncan"
             ));
 
     public static void register(String name) {

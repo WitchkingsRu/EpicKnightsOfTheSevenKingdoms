@@ -76,7 +76,9 @@ public class ModBannerPatternTags {
     public static final TagKey<BannerPattern> TEN_CIRCLES_PATTERN = create("ten_circles");
     public static final TagKey<BannerPattern> THREE_CHEVRONELS_PATTERN = create("three_chevronels");
     public static final TagKey<BannerPattern> UNICORN_PATTERN = create("unicorn");
-
+    public static final TagKey<BannerPattern> BITTERSTEEL_PATTERN = create("bittersteel");
+    public static final TagKey<BannerPattern> BLOODRAVEN_PATTERN = create("bloodraven");
+    public static final TagKey<BannerPattern> DUNCAN_PATTERN = create("duncan");
     private static TagKey<BannerPattern> create(String name) {
         return TagKey.create(Registries.BANNER_PATTERN, ResourceLocation.fromNamespaceAndPath(ASOIAFMod.MOD_ID, "pattern_item/" + name));
     }
