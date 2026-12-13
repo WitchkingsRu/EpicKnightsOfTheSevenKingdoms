@@ -1,0 +1,159 @@
+package net.ekotsk.screen;
+
+import net.ekotsk.recipe.ModRecipes;
+import net.ekotsk.recipe.QohoryAnvilRecipe;
+import net.minecraft.core.NonNullList;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Container;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.level.Level;
+
+import java.util.Comparator;
+import java.util.List;
+
+public class QohoryAnvilMenu extends AbstractContainerMenu {
+    public static final int MAT_SLOTS = 6;
+    public static final int GRID_COLS = 4;
+    public static final int GRID_ROWS = 3;
+
+    public static final int GUI_WIDTH = 176;
+    public static final int GUI_HEIGHT = 166;
+
+    public static final int INV_X = 8;
+    public static final int INV_Y = 84;
+    public static final int HOTBAR_Y = 142;
+
+    public static final int MAT_X = 138;
+    public static final int MAT_Y = 17;
+    public static final int MAT_DX = 18;
+    public static final int MAT_DY = 18;
+
+    private static final int FORGE_BUTTON_ID = Integer.MIN_VALUE;
+
+    private final Container materials;
+    private final ContainerLevelAccess access;
+    private final Level level;
+    private final List<QohoryAnvilRecipe> recipes;
+    private final ContainerData data;
+
+    public QohoryAnvilMenu(int containerId, Inventory inv) {
+        this(containerId, inv, new SimpleContainer(MAT_SLOTS),
+                new SimpleContainerData(1), ContainerLevelAccess.NULL);
+    }
+
+    public QohoryAnvilMenu(int containerId, Inventory inv, Container materials,
+                           ContainerData data, ContainerLevelAccess access) {
+        super(ModMenuTypes.QOHORY_ANVIL_MENU.get(), containerId);
+        checkContainerSize(materials, MAT_SLOTS);
+        this.materials = materials;
+        this.access = access;
+        this.level = inv.player.level();
+        this.data = data;
+
+        this.recipes = level.getRecipeManager().getAllRecipesFor(ModRecipes.QOHORY_ANVIL_RECIPE.get())
+                .stream()
+                .sorted(Comparator.comparing((RecipeHolder<QohoryAnvilRecipe> h) -> h.id().toString()))
+                .map(RecipeHolder::value)
+                .toList();
+
+        for (int row = 0; row < 3; row++)
+            for (int col = 0; col < 2; col++)
+                this.addSlot(new Slot(materials, col + row * 2, MAT_X + col * MAT_DX, MAT_Y + row * MAT_DY));
+        for (int row = 0; row < 3; row++)
+            for (int col = 0; col < 9; col++)
+                this.addSlot(new Slot(inv, col + row * 9 + 9, INV_X + col * 18, INV_Y + row * 18));
+        for (int col = 0; col < 9; col++)
+            this.addSlot(new Slot(inv, col, INV_X + col * 18, HOTBAR_Y));
+
+        this.addDataSlots(data);
+        if (this.data.get(0) == 0) this.data.set(0, -1);
+        this.broadcastFullState();
+    }
+
+    private RecipeInput input() {
+        return new RecipeInput() {
+            @Override public ItemStack getItem(int index) { return materials.getItem(index); }
+            @Override public int size() { return materials.getContainerSize(); }
+        };
+    }
+
+    public List<QohoryAnvilRecipe> getRecipes() { return recipes; }
+    public int getSelectedRecipeIndex() { return this.data.get(0); }
+    public QohoryAnvilRecipe getSelectedRecipe() {
+        int idx = getSelectedRecipeIndex();
+        return idx >= 0 && idx < recipes.size() ? recipes.get(idx) : null;
+    }
+
+    public boolean hasMaterials(QohoryAnvilRecipe recipe) {
+        return recipe != null && recipe.matches(input(), level);
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (id == FORGE_BUTTON_ID) {
+            QohoryAnvilRecipe recipe = getSelectedRecipe();
+            if (recipe != null && hasMaterials(recipe)) {
+                forge(player);
+                return true;
+            }
+            return false;
+        }
+        if (id >= 0 && id < recipes.size()) {
+            this.data.set(0, id);
+            return true;
+        }
+        return false;
+    }
+
+    private void forge(Player player) {
+        QohoryAnvilRecipe recipe = getSelectedRecipe();
+        if (recipe == null || !recipe.matches(input(), player.level())) return;
+        if (!consumeMaterials(recipe)) return;
+
+        ItemStack result = recipe.assemble(input(), player.level().registryAccess());
+        if (!player.getInventory().add(result)) player.drop(result, false);
+
+        access.execute((lvl, pos) ->
+                lvl.playSound(null, pos, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 1.0F, 1.0F));
+    }
+
+    private boolean consumeMaterials(QohoryAnvilRecipe recipe) {
+        NonNullList<Ingredient> ingredients = recipe.getIngredients();
+        if (ingredients.size() > MAT_SLOTS) return false;
+        for (int i = 0; i < ingredients.size(); i++) {
+            ItemStack stack = materials.getItem(i);
+            if (stack.isEmpty() || !ingredients.get(i).test(stack)) return false;
+        }
+        for (int i = 0; i < ingredients.size(); i++) materials.removeItem(i, 1);
+        return true;
+    }
+
+    @Override public boolean stillValid(Player player) { return this.materials.stillValid(player); }
+
+    @Override
+    public ItemStack quickMoveStack(Player player, int index) {
+        ItemStack result = ItemStack.EMPTY;
+        Slot slot = this.slots.get(index);
+        if (slot != null && slot.hasItem()) {
+            ItemStack stack = slot.getItem();
+            result = stack.copy();
+            if (index < MAT_SLOTS) {
+                if (!this.moveItemStackTo(stack, MAT_SLOTS, this.slots.size(), true)) return ItemStack.EMPTY;
+            } else {
+                if (!this.moveItemStackTo(stack, 0, MAT_SLOTS, false)) return ItemStack.EMPTY;
+            }
+            if (stack.isEmpty()) slot.set(ItemStack.EMPTY); else slot.setChanged();
+            if (stack.getCount() == result.getCount()) return ItemStack.EMPTY;
+            slot.onTake(player, stack);
+        }
+        return result;
+    }
+}

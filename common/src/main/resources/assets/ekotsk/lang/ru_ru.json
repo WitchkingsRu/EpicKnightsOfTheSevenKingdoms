@@ -148,6 +148,7 @@
   "item.ekotsk.dragon_decoration": "Нашлемник в форме Дракона",
   "item.ekotsk.wings_decoration": "Нашлемные крылья",
   "item.ekotsk.fin_decoration": "Нашлемник в форме плавника",
+  "item.ekotsk.stripe_decoration": "Полоса ткани через плечо",
 
   "item.ekotsk.spear_pattern": "Выкройка флага",
   "item.ekotsk.dornish_sun_pattern": "Выкройка флага",
@@ -247,6 +248,9 @@
   "item.ekotsk.blacked_steel_small_plate": "Маленькая пластина чернёной стали",
   "item.ekotsk.blacked_steel_lamellar": "Ламелляр чернённой стали",
 
+  "item.ekotsk.valyrian_steel_ingot": "Слиток валирийской стали",
+  "item.ekotsk.valyrian_steel_scrap": "Лом валирийской стали",
+
   "item.ekotsk.gilded_steel_ingot": "Слиток позолоченной стали",
   "item.ekotsk.gilded_steel_nugget": "Кусочек позолоченной стали",
   "item.ekotsk.gilded_steel_plate": "Пластина позолоченной стали",
@@ -285,6 +289,10 @@
   "ekotsk.whitening_template.upgrade_description": "",
   "ekotsk.whitening_template.base_slot_description": "",
   "ekotsk.whitening_template.additions_slot_description": "",
+
+  "block.ekotsk.qohory_smeltery": "Квохорская плавильня",
+  "block.ekotsk.qohory_anvil": "Квохорская наковальня",
+  "gui.ekotsk.forge": "Выковать",
 
   "itemGroup.magistuarmory.asoiaf_armor": "Доспехи ПЛИО",
   "itemGroup.magistuarmory.asoiaf_weapons": "Оружия ПЛИО"

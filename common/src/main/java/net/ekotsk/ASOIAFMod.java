@@ -24,6 +24,9 @@ import static net.ekotsk.block.ModBlocks.BLOCKS;
 import static net.ekotsk.entity.ModEntityTypes.ENTITY_TYPES;
 import static net.ekotsk.item.ModItems.ITEMS;
 import static net.ekotsk.misc.ModParticles.PARTICLES;
+import static net.ekotsk.recipe.ModRecipes.RECIPE_TYPES;
+import static net.ekotsk.recipe.ModRecipes.SERIALIZERS;
+import static net.ekotsk.screen.ModMenuTypes.MENUS;
 import static net.ekotsk.worldgen.ModConfiguredFeatures.CONFIGURED_FEATURES;
 import static net.ekotsk.worldgen.ModFeatures.FEATURES;
 import static net.ekotsk.worldgen.ModPlacedFeature.PLACED_FEATURES;
@@ -48,6 +51,7 @@ public final class ASOIAFMod {
         PARTICLES.register();
         BLOCKS.register();
         ModBlockEntities.init();
+        MENUS.register();
         ITEMS.register();
         ModItems.INSTANCE.init();
         ENTITY_TYPES.register();
@@ -56,6 +60,8 @@ public final class ASOIAFMod {
         ModReloadListenerRegistry.init();
         FEATURES.register();
         ModWorldGen.init();
+        SERIALIZERS.register();
+        RECIPE_TYPES.register();
 
     }
 }

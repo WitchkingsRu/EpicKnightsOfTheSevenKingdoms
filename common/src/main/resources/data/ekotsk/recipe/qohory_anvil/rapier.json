@@ -1,0 +1,12 @@
+{
+  "type": "ekotsk:qohory_anvil",
+  "ingredients": [
+    { "item": "ekotsk:valyrian_steel_ingot" },
+    { "item": "ekotsk:valyrian_steel_ingot" },
+    { "item": "ekotsk:valyrian_steel_ingot" },
+    { "item": "magistuarmory:steel_ingot" },
+    { "item": "magistuarmory:steel_ingot" },
+    { "item": "magistuarmory:hilt" }
+  ],
+  "result": { "id": "ekotsk:valyrian_steel_bastardsword", "count": 1 }
+}

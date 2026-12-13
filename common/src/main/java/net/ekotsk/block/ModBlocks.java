@@ -10,12 +10,14 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 import java.util.function.Supplier;
+import java.util.function.ToIntFunction;
 
 
 public class ModBlocks {
@@ -77,5 +79,56 @@ public class ModBlocks {
     public static final RegistrySupplier<Block> WEIRWOOD_WALL_SIGN = BLOCKS.register("weirwood_wall_sign",
             () -> new WeirwoodWallSignBlock(ModWoodTypes.WEIRWOOD, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN)));
 
+
+    public static final RegistrySupplier<Block> MOLTEN_STONE = BLOCKS.register("molten_stone",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE).strength(5.0F).requiresCorrectToolForDrops()));
+    public static final RegistrySupplier<Block> MINED_MOLTEN_STONE = BLOCKS.register("mined_molten_stone",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_BRICKS).strength(3.0F).requiresCorrectToolForDrops()));
+    public static final RegistrySupplier<Block> GLASSED_MOLTEN_STONE = BLOCKS.register("glassed_molten_stone",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_BRICKS).strength(5.0F).requiresCorrectToolForDrops()));
+    public static final RegistrySupplier<Block> MINED_GLASSED_MOLTEN_STONE = BLOCKS.register("mined_glassed_molten_stone",
+            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_BRICKS).strength(3.0F).requiresCorrectToolForDrops()));
+
+    public static final Supplier<BlockState> MOLTEN_STONE_STATE =
+            () -> ModBlocks.MOLTEN_STONE.get().defaultBlockState();
+    public static final Supplier<BlockState> GLASSED_MOLTEN_STONE_STATE =
+            () -> ModBlocks.GLASSED_MOLTEN_STONE.get().defaultBlockState();
+
+    public static final RegistrySupplier<Block> MOLTEN_STONE_STAIRS = BLOCKS.register("molten_stone_stairs",
+            () -> new StairBlock(MOLTEN_STONE_STATE.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_BRICK_STAIRS).strength(5.0F).requiresCorrectToolForDrops()));
+    public static final RegistrySupplier<Block> MOLTEN_STONE_SLAB = BLOCKS.register("molten_stone_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_BRICK_SLAB).strength(5.0F).requiresCorrectToolForDrops()));
+    public static final RegistrySupplier<Block> MOLTEN_STONE_WALL = BLOCKS.register("molten_stone_wall",
+            () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_BRICK_WALL).strength(5.0F).requiresCorrectToolForDrops()));
+
+    public static final RegistrySupplier<Block> MINED_MOLTEN_STONE_STAIRS = BLOCKS.register("mined_molten_stone_stairs",
+            () -> new StairBlock(MOLTEN_STONE_STATE.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_BRICK_STAIRS).strength(3.0F).requiresCorrectToolForDrops()));
+    public static final RegistrySupplier<Block> MINED_MOLTEN_STONE_SLAB = BLOCKS.register("mined_molten_stone_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_BRICK_SLAB).strength(3.0F).requiresCorrectToolForDrops()));
+    public static final RegistrySupplier<Block> MINED_MOLTEN_STONE_WALL = BLOCKS.register("mined_molten_stone_wall",
+            () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_BRICK_WALL).strength(3.0F).requiresCorrectToolForDrops()));
+
+    public static final RegistrySupplier<Block> GLASSED_MOLTEN_STONE_STAIRS = BLOCKS.register("glassed_molten_stone_stairs",
+            () -> new StairBlock(GLASSED_MOLTEN_STONE_STATE.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_BRICK_STAIRS).strength(5.0F).requiresCorrectToolForDrops()));
+    public static final RegistrySupplier<Block> GLASSED_MOLTEN_STONE_SLAB = BLOCKS.register("glassed_molten_stone_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_BRICK_SLAB).strength(5.0F).requiresCorrectToolForDrops()));
+    public static final RegistrySupplier<Block> GLASSED_MOLTEN_STONE_WALL = BLOCKS.register("glassed_molten_stone_wall",
+            () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_BRICK_WALL).strength(5.0F).requiresCorrectToolForDrops()));
+
+    public static final RegistrySupplier<Block> MINED_GLASSED_MOLTEN_STONE_STAIRS = BLOCKS.register("mined_glassed_molten_stone_stairs",
+            () -> new StairBlock(GLASSED_MOLTEN_STONE_STATE.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_BRICK_STAIRS).strength(3.0F).requiresCorrectToolForDrops()));
+    public static final RegistrySupplier<Block> MINED_GLASSED_MOLTEN_STONE_SLAB = BLOCKS.register("mined_glassed_molten_stone_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_BRICK_SLAB).strength(3.0F).requiresCorrectToolForDrops()));
+    public static final RegistrySupplier<Block> MINED_GLASSED_MOLTEN_STONE_WALL = BLOCKS.register("mined_glassed_molten_stone_wall",
+            () -> new WallBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_BRICK_WALL).strength(3.0F).requiresCorrectToolForDrops()));
+
+    public static final RegistrySupplier<Block> QOHORY_SMELTERY = BLOCKS.register("qohory_smeltery",
+            () -> new QohorySmelteryBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.ANVIL).noOcclusion().strength(20.0F, 1200.0F).lightLevel(litBlockEmission(13)).requiresCorrectToolForDrops()));
+    public static final RegistrySupplier<Block> QOHORY_ANVIL = BLOCKS.register("qohory_anvil",
+            () -> new QohoryAnvilBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.ANVIL).noOcclusion().strength(20.0F, 1200.0F).requiresCorrectToolForDrops()));
+
+    private static ToIntFunction<BlockState> litBlockEmission(int i) {
+        return (blockState) -> (Boolean)blockState.getValue(BlockStateProperties.LIT) ? i : 0;
+    }
 }
 

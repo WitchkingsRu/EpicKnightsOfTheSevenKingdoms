@@ -1,0 +1,7 @@
+{
+  "parent": "magistuarmory:item/iron_chainmorgenstern",
+  "textures": {
+    "0": "ekotsk:item/valyrian_steel_morgenstern",
+	"particle": "ekotsk:item/valyrian_steel_morgenstern"
+  }
+}

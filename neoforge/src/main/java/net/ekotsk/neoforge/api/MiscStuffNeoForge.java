@@ -1,9 +1,7 @@
 package net.ekotsk.neoforge.api;
 
 import net.ekotsk.block.ModBlocks;
-import net.ekotsk.block.WeirwoodLogBlock;
 import net.ekotsk.loot.api.UniqueLootReloadListener;
-import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FireBlock;
@@ -11,7 +9,7 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.common.ItemAbilities; // ToolActions заменен на ItemAbilities
+import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -28,7 +26,6 @@ public class MiscStuffNeoForge {
     }
 
     static void onToolModification(BlockEvent.BlockToolModificationEvent event) {
-        // В NeoForge 1.21+ используем ItemAbilities вместо ToolActions
         if (event.getItemAbility() != ItemAbilities.AXE_STRIP) return;
 
         BlockState state = event.getState();
@@ -47,7 +44,6 @@ public class MiscStuffNeoForge {
             event.setFinalState(stripped);
         }
     }
-
     static void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             try {
@@ -79,7 +75,6 @@ public class MiscStuffNeoForge {
             }
         });
     }
-
     static void onReloadListeners(AddReloadListenerEvent event) {
         event.addListener(new UniqueLootReloadListener());
     }

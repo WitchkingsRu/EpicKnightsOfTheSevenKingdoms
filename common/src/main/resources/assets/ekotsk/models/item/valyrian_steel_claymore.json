@@ -1,0 +1,14 @@
+{
+  "parent": "magistuarmory:item/iron_claymore",
+  "textures": {
+    "layer0": "ekotsk:item/valyrian_steel_claymore"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "blocking": 1
+      },
+      "model": "ekotsk:item/valyrian_steel_claymore_blocking"
+    }
+  ]
+}

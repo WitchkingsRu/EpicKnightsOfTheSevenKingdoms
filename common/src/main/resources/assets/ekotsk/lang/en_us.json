@@ -60,6 +60,8 @@
   "item.ekotsk.vigilance": "Vigilance",
   "item.ekotsk.longclaw": "Longclaw",
   "item.ekotsk.orphanmaker": "Orphan-maker",
+  "item.ekotsk.widow_wail": "Widow's Wail",
+  "item.ekotsk.oathkeeper": "Oathkeeper",
 
   "item.ekotsk.lannister_helmet": "Lannister Footman Helmet",
   "item.ekotsk.lannister_chestplate": "Lannister Footman Chestplate",
@@ -156,6 +158,7 @@
   "item.ekotsk.dragon_decoration": "Dragon Decoration",
   "item.ekotsk.wings_decoration": "Helmet Wings",
   "item.ekotsk.fin_decoration": "Helmet Fin",
+  "item.ekotsk.stripe_decoration": "Shoulder Cloth Stripe",
 
   "item.ekotsk.spear_pattern": "Banner Pattern",
   "item.ekotsk.dornish_sun_pattern": "Banner Pattern",
@@ -255,6 +258,9 @@
   "item.ekotsk.blacked_steel_small_plate": "Blacked Small Steel Plate",
   "item.ekotsk.blacked_steel_lamellar": "Blacked Lamellar Rows",
 
+  "item.ekotsk.valyrian_steel_ingot": "Valyrian Steel Ingot",
+  "item.ekotsk.valyrian_steel_scrap": "Valyrian Steel Scrap",
+
   "item.ekotsk.gilded_steel_ingot": "Gilded Steel Ingot",
   "item.ekotsk.gilded_steel_nugget": "Gilded Steel Nugget",
   "item.ekotsk.gilded_steel_plate": "Gilded Steel Plate",
@@ -287,6 +293,10 @@
   "block.ekotsk.weirwood_trapdoor": "Weirwood Trapdoor",
   "block.ekotsk.weirwood_leaves": "Weirwood Leaves",
   "block.ekotsk.weirwood_sapling": "Weirwood Sapling",
+
+  "block.ekotsk.qohory_smeltery": "Qohory Smeltery",
+  "block.ekotsk.qohory_anvil": "Qohory Anvil",
+  "gui.ekotsk.forge": "Forge",
 
   "ekotsk.whitening_template.applies_to": "Some types of armor from Epic Knights",
   "ekotsk.whitening_template.ingredients": "White Dye",

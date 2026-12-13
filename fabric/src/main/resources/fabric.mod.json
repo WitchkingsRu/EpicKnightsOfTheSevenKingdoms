@@ -24,7 +24,7 @@
     ]
   },
   "mixins": [
-    "ekotsk.mixins.json"
+    "ekotsk.fabric.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.19.3",

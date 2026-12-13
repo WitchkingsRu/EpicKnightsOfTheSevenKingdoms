@@ -39,7 +39,7 @@ side = "BOTH"
 modId="magistuarmory"
 mandatory=true
 versionRange="[9.24,)"
-ordering="NONE"
+ordering="AFTER"
 side="BOTH"
 
 [[mixins]]
