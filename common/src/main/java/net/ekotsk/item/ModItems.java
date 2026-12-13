@@ -245,6 +245,12 @@ public class ModItems extends ModItemsProvider {
     public static final RegistrySupplier<Item> JUMPING_FISH_PATTERN = INSTANCE.addIngredientItem("jumping_fish_pattern", () -> new BannerPatternItem(ModBannerPatternTags.JUMPING_FISH_PATTERN, new Item.Properties().stacksTo(1)));
     public static final RegistrySupplier<Item> CROWN_PATTERN = INSTANCE.addIngredientItem("crown_pattern", () -> new BannerPatternItem(ModBannerPatternTags.CROWN_PATTERN, new Item.Properties().stacksTo(1)));
     public static final RegistrySupplier<Item> DIAMONDS_PATTERN = INSTANCE.addIngredientItem("diamonds_pattern", () -> new BannerPatternItem(ModBannerPatternTags.DIAMONDS_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> TIDES_PATTERN = INSTANCE.addIngredientItem("tides_pattern", () -> new BannerPatternItem(ModBannerPatternTags.TIDES_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> THREE_CIRCLES_PATTERN = INSTANCE.addIngredientItem("three_circles_pattern", () -> new BannerPatternItem(ModBannerPatternTags.THREE_CIRCLES_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> TEN_CIRCLES_PATTERN = INSTANCE.addIngredientItem("ten_circles_pattern", () -> new BannerPatternItem(ModBannerPatternTags.TEN_CIRCLES_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> INVERTED_CHEVRON_PATTERN = INSTANCE.addIngredientItem("inverted_chevron_pattern", () -> new BannerPatternItem(ModBannerPatternTags.INVERTED_CHEVRON_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> THREE_CHEVRONELS_PATTERN = INSTANCE.addIngredientItem("three_chevronels_pattern", () -> new BannerPatternItem(ModBannerPatternTags.THREE_CHEVRONELS_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> UNICORN_PATTERN = INSTANCE.addIngredientItem("unicorn_pattern", () -> new BannerPatternItem(ModBannerPatternTags.UNICORN_PATTERN, new Item.Properties().stacksTo(1)));
 
     public static final RegistrySupplier<Item> BLACK_LEATHER = INSTANCE.addIngredientItem("black_leather", () -> new Item(new Item.Properties()));
     public static final RegistrySupplier<Item> BLACK_WOOLEN_FABRIC = INSTANCE.addIngredientItem("black_woolen_fabric", () -> new Item(new Item.Properties()));

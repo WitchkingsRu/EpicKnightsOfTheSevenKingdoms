@@ -67,7 +67,13 @@ public class HeraldryRegistry {
             "acorns",
             "crown",
             "jumping_fish",
-            "diamonds"
+            "diamonds",
+            "tides",
+            "inverted_chevron",
+            "three_circles",
+            "ten_circles",
+            "three_chevronels",
+            "unicorn"
             ));
 
     public static void register(String name) {

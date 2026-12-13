@@ -70,6 +70,12 @@ public class ModBannerPatternTags {
     public static final TagKey<BannerPattern> JUMPING_FISH_PATTERN = create("jumping_fish");
     public static final TagKey<BannerPattern> CROWN_PATTERN = create("crown");
     public static final TagKey<BannerPattern> DIAMONDS_PATTERN = create("diamonds");
+    public static final TagKey<BannerPattern> TIDES_PATTERN = create("tides");
+    public static final TagKey<BannerPattern> INVERTED_CHEVRON_PATTERN = create("inverted_chevron");
+    public static final TagKey<BannerPattern> THREE_CIRCLES_PATTERN = create("three_circles");
+    public static final TagKey<BannerPattern> TEN_CIRCLES_PATTERN = create("ten_circles");
+    public static final TagKey<BannerPattern> THREE_CHEVRONELS_PATTERN = create("three_chevronels");
+    public static final TagKey<BannerPattern> UNICORN_PATTERN = create("unicorn");
 
     private static TagKey<BannerPattern> create(String name) {
         return TagKey.create(Registries.BANNER_PATTERN, ResourceLocation.fromNamespaceAndPath(ASOIAFMod.MOD_ID, "pattern_item/" + name));
