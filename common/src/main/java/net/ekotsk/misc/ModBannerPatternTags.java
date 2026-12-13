@@ -69,6 +69,7 @@ public class ModBannerPatternTags {
     public static final TagKey<BannerPattern> ACORNS_PATTERN = create("acorns");
     public static final TagKey<BannerPattern> JUMPING_FISH_PATTERN = create("jumping_fish");
     public static final TagKey<BannerPattern> CROWN_PATTERN = create("crown");
+    public static final TagKey<BannerPattern> DIAMONDS_PATTERN = create("diamonds");
 
     private static TagKey<BannerPattern> create(String name) {
         return TagKey.create(Registries.BANNER_PATTERN, new ResourceLocation(ASOIAFMod.MOD_ID, "pattern_item/" + name));

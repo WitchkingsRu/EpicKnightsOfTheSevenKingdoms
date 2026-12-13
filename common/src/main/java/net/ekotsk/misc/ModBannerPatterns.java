@@ -72,6 +72,7 @@ public class ModBannerPatterns {
     public static final RegistrySupplier<BannerPattern> ACORNS;
     public static final RegistrySupplier<BannerPattern> JUMPING_FISH;
     public static final RegistrySupplier<BannerPattern> CROWN;
+    public static final RegistrySupplier<BannerPattern> DIAMONDS;
 
     public static RegistrySupplier<BannerPattern> add(String name) {
         HeraldryRegistry.register(name);
@@ -146,5 +147,6 @@ public class ModBannerPatterns {
         ACORNS = add("acorns");
         CROWN = add("crown");
         JUMPING_FISH = add("jumping_fish");
+        DIAMONDS = add("diamonds");
     }
 }

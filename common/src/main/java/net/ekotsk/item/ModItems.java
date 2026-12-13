@@ -244,6 +244,7 @@ public class ModItems extends ModItemsProvider {
     public static final RegistrySupplier<Item> ACORNS_PATTERN = INSTANCE.addIngredientItem("acorns_pattern", () -> new BannerPatternItem(ModBannerPatternTags.ACORNS_PATTERN, new Item.Properties().stacksTo(1)));
     public static final RegistrySupplier<Item> JUMPING_FISH_PATTERN = INSTANCE.addIngredientItem("jumping_fish_pattern", () -> new BannerPatternItem(ModBannerPatternTags.JUMPING_FISH_PATTERN, new Item.Properties().stacksTo(1)));
     public static final RegistrySupplier<Item> CROWN_PATTERN = INSTANCE.addIngredientItem("crown_pattern", () -> new BannerPatternItem(ModBannerPatternTags.CROWN_PATTERN, new Item.Properties().stacksTo(1)));
+    public static final RegistrySupplier<Item> DIAMONDS_PATTERN = INSTANCE.addIngredientItem("diamonds_pattern", () -> new BannerPatternItem(ModBannerPatternTags.DIAMONDS_PATTERN, new Item.Properties().stacksTo(1)));
 
 
     public static final RegistrySupplier<Item> BLACK_LEATHER = INSTANCE.addIngredientItem("black_leather", () -> new Item(new Item.Properties()));

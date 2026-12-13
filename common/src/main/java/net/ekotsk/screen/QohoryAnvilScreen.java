@@ -144,7 +144,7 @@ public class QohoryAnvilScreen extends AbstractContainerScreen<QohoryAnvilMenu> 
         ItemStack stack = recipe.getResultItem(this.minecraft.level.registryAccess());
         PoseStack pose = g.pose();
         pose.pushPose();
-        pose.translate(x + PREV_X + (PREV_SIZE - 32) / 2F, y + PREV_Y + (PREV_SIZE - 32) / 2F, 100F);
+        pose.translate(x + PREV_X + (PREV_SIZE - 32) / 2F, y + PREV_Y + (PREV_SIZE - 32) / 2F, -100F);
         pose.scale(2F, 2F, 2F);
         g.renderItem(stack, 0, 0);
         pose.popPose();
@@ -249,7 +249,6 @@ public class QohoryAnvilScreen extends AbstractContainerScreen<QohoryAnvilMenu> 
                 return;
             }
         }
-
         List<QohoryAnvilRecipe> recipes = this.menu.getRecipes();
         int gridAbsX = this.leftPos + GRID_X;
         int gridAbsY = this.topPos + GRID_Y;

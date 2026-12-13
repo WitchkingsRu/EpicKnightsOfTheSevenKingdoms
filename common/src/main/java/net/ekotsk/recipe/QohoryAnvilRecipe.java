@@ -19,7 +19,7 @@ public class QohoryAnvilRecipe implements Recipe<Container> {
 
     private final ResourceLocation id;
     private final ItemStack result;
-    private final NonNullList<Ingredient> ingredients; // один ингредиент = один слот
+    private final NonNullList<Ingredient> ingredients;
 
     public QohoryAnvilRecipe(ResourceLocation id, ItemStack result, NonNullList<Ingredient> ingredients) {
         if (ingredients.isEmpty()) {
@@ -36,16 +36,13 @@ public class QohoryAnvilRecipe implements Recipe<Container> {
     @Override
     public boolean matches(Container container, Level level) {
         int containerSize = container.getContainerSize();
-        // рецепт не влезет в контейнер — не совпадение
         if (ingredients.size() > containerSize) return false;
 
         for (int i = 0; i < containerSize; i++) {
             ItemStack stack = container.getItem(i);
             if (i < ingredients.size()) {
-                // слот i должен содержать именно i-й ингредиент рецепта
                 if (!ingredients.get(i).test(stack)) return false;
             } else {
-                // лишние слоты (сверх заданных рецептом) должны быть пустыми
                 if (!stack.isEmpty()) return false;
             }
         }
@@ -86,7 +83,6 @@ public class QohoryAnvilRecipe implements Recipe<Container> {
     @Override
     public RecipeType<?> getType() { return ModRecipes.QOHORY_ANVIL_RECIPE.get(); }
 
-    /** Ингредиент для конкретного слота (Ingredient.EMPTY, если слот не задан). */
     public Ingredient getIngredient(int slot) {
         return slot >= 0 && slot < ingredients.size() ? ingredients.get(slot) : Ingredient.EMPTY;
     }
