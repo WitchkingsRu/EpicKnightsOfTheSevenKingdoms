@@ -58,6 +58,7 @@ public class ArmorConfig implements ConfigData
         put("fur_cape_white", ArmorTypeConfig.of(0.00f, 0.0f, new Integer[] { 0, 0, 180, 0 }, new Integer[] { 0, 0, 0, 0 }, 9, true));
         put("fur_cape_black", ArmorTypeConfig.of(0.00f, 0.0f, new Integer[] { 0, 0, 180, 0 }, new Integer[] { 0, 0, 0, 0 }, 9, true));
         put("fur_cape_woods", ArmorTypeConfig.of(0.00f, 0.0f, new Integer[] { 0, 0, 180, 0 }, new Integer[] { 0, 0, 0, 0 }, 9, true));
+        put("stripe", ArmorTypeConfig.of(0.00f, 0.0f, new Integer[] { 0, 0, 180, 0 }, new Integer[] { 0, 0, 0, 0 }, 9, true));
         put("gold_cloak_left", ArmorTypeConfig.of(0.00f, 0.0f, new Integer[] { 0, 0, 180, 0 }, new Integer[] { 0, 0, 0, 0 }, 9, true));
         put("gold_cloak_right", ArmorTypeConfig.of(0.00f, 0.0f, new Integer[] { 0, 0, 180, 0 }, new Integer[] { 0, 0, 0, 0 }, 9, true));
     }};

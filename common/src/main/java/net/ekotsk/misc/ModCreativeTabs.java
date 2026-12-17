@@ -152,6 +152,7 @@ public class ModCreativeTabs {
         append(ASOIAF_ARMOR, ModItems.NIGHT_WATCH_CAPE_DECORATION);
         append(ASOIAF_ARMOR, ModItems.GOLD_CLOAK_LEFT_DECORATION);
         append(ASOIAF_ARMOR, ModItems.GOLD_CLOAK_RIGHT_DECORATION);
+        append(ASOIAF_ARMOR, ModItems.STRIPE_DECORATION);
         append(ASOIAF_ARMOR, ModItems.AEGON_CROWN_DECORATION);
         append(ASOIAF_ARMOR, ModItems.HOTD_AEGON_CROWN_DECORATION);
         append(ASOIAF_ARMOR, ModItems.JAEHAERYS_CROWN_DECORATION);

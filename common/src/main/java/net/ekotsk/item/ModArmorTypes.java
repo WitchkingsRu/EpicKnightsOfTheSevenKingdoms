@@ -72,6 +72,7 @@ public class ModArmorTypes {
     public static final ArmorType FUR_CAPE_WOODS = create(ARMOR_MATERIALS, ResourceLocation.fromNamespaceAndPath("ekotsk", "fur_cape_woods"), ResourceLocation.parse("ekotsk:fur_cape_woods"), ARMOR_CONFIG.get("fur_cape_woods"), SoundEvents.ARMOR_EQUIP_LEATHER, false, "c:woolen_fabric");
     public static final ArmorType GOLD_CLOAK_RIGHT = create(ARMOR_MATERIALS, ResourceLocation.fromNamespaceAndPath("ekotsk", "gold_cloak_right"), ResourceLocation.parse("ekotsk:gold_cloak_right"), ARMOR_CONFIG.get("gold_cloak_right"), SoundEvents.ARMOR_EQUIP_LEATHER, true, "c:woolen_fabric");
     public static final ArmorType GOLD_CLOAK_LEFT = create(ARMOR_MATERIALS, ResourceLocation.fromNamespaceAndPath("ekotsk", "gold_cloak_left"), ResourceLocation.parse("ekotsk:gold_cloak_left"), ARMOR_CONFIG.get("gold_cloak_left"), SoundEvents.ARMOR_EQUIP_LEATHER, true, "c:woolen_fabric");
+    public static final ArmorType STRIPE = create(ARMOR_MATERIALS, ResourceLocation.fromNamespaceAndPath("ekotsk", "stripe"), ResourceLocation.parse("ekotsk:stripe"), ARMOR_CONFIG.get("stripe"), SoundEvents.ARMOR_EQUIP_LEATHER, true, "c:woolen_fabric");
 
 
     private static ArmorType create(DeferredRegister<ArmorMaterial> armorMaterial,

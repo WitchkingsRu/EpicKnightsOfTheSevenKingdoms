@@ -181,6 +181,7 @@ public class ModItems extends ModItemsProvider {
     public static final RegistrySupplier<ArmorDecorationItem> DRAGON_DECORATION = INSTANCE.addArmorDecorationItem("dragon_decoration", () -> new ArmorDecorationItem(ResourceLocation.fromNamespaceAndPath(ASOIAFMod.MOD_ID, "dragon"), new Item.Properties(), ArmorItem.Type.HELMET));
     public static final RegistrySupplier<ArmorDecorationItem> WINGS_DECORATION = INSTANCE.addArmorDecorationItem("wings_decoration", () -> new ArmorDecorationItem(ResourceLocation.fromNamespaceAndPath(ASOIAFMod.MOD_ID, "wings"), new Item.Properties(), ArmorItem.Type.HELMET));
     public static final RegistrySupplier<ArmorDecorationItem> FIN_DECORATION = INSTANCE.addArmorDecorationItem("fin_decoration", () -> new ArmorDecorationItem(ResourceLocation.fromNamespaceAndPath(ASOIAFMod.MOD_ID, "fin"), new Item.Properties(), ArmorItem.Type.HELMET));
+    public static final RegistrySupplier<DyeableArmorDecorationItem> STRIPE_DECORATION = INSTANCE.addDyeableArmorDecorationItem("stripe_decoration", () -> new DyeableArmorDecorationItem(ResourceLocation.fromNamespaceAndPath(ASOIAFMod.MOD_ID, "stripe"), new Item.Properties(), ArmorItem.Type.CHESTPLATE, 0xFFFFFF));
 
 
     public static final RegistrySupplier<Item> SPEAR_PATTERN = INSTANCE.addIngredientItem("spear_pattern", () -> new BannerPatternItem(ModBannerPatternTags.SPEAR_PATTERN, new Item.Properties().stacksTo(1)));
